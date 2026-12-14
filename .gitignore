@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.streamlit/
+models/*.pth
+models/*.pt
+models/*.onnx
+data/raw/
+data/processed/
+runs/
+logs/

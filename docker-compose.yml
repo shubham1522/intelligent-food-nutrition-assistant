@@ -1,0 +1,15 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports: ["27017:27017"]
+    volumes: ["mongo_data:/data/db"]
+  app:
+    build: .
+    ports: ["8000:8000", "8501:8501"]
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017
+      MONGODB_DATABASE: food_nutrition_assistant
+    depends_on: [mongodb]
+volumes:
+  mongo_data:
